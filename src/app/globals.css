@@ -1,26 +1,202 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ─── Tailwind v4 — Design System Tokens ─── */
+@theme {
+  /* Colors — Primitive */
+  --color-navy-950: #070E1A;
+  --color-navy-900: #0F172A;
+  --color-navy-800: #1E293B;
+  --color-navy-700: #2D3F5A;
+  --color-navy-600: #334155;
+
+  /* Colors — Semantic */
+  --color-background: #0F172A;
+  --color-background-secondary: #1E293B;
+  --color-surface: #F8FAFC;
+  --color-surface-card: #FFFFFF;
+  --color-surface-muted: #F1F5F9;
+
+  --color-action: #2563EB;
+  --color-action-hover: #1D4ED8;
+  --color-action-light: #3B82F6;
+  --color-action-muted: rgba(37, 99, 235, 0.12);
+
+  --color-border: #E2E8F0;
+  --color-border-dark: #1E293B;
+  --color-border-hairline: rgba(226, 232, 240, 0.5);
+
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94A3B8;
+  --color-text-inverted: #F8FAFC;
+  --color-text-accent: #2563EB;
+
+  /* Typography */
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), Menlo, monospace;
+
+  /* Font sizes (display scale) */
+  --text-display-2xl: 4.5rem;
+  --text-display-xl: 3.75rem;
+  --text-display-lg: 3rem;
+  --text-display-md: 2.25rem;
+  --text-display-sm: 1.875rem;
+  --text-body-xl: 1.25rem;
+  --text-body-lg: 1.125rem;
+  --text-body-md: 1rem;
+  --text-body-sm: 0.875rem;
+  --text-tech-md: 0.875rem;
+  --text-tech-sm: 0.75rem;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.08), 0 20px 40px rgba(0, 0, 0, 0.14);
+  --shadow-card-action: 0 8px 24px rgba(37, 99, 235, 0.15), 0 4px 12px rgba(37, 99, 235, 0.08);
+  --shadow-nav-glass: 0 4px 32px rgba(15, 23, 42, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-glow-action: 0 0 24px rgba(37, 99, 235, 0.35);
+
+  /* Easing */
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-expo-out: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-back-out: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Transitions */
+  --default-transition-duration: 300ms;
+
+  /* Backdrop blur */
+  --backdrop-blur-glass: 20px;
+
+  /* Border radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-DEFAULT: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 32px;
+  --radius-pill: 9999px;
+
+  /* Breakpoints */
+  --breakpoint-xs: 375px;
+
+  /* Animations */
+  --animate-shimmer: shimmer 2s infinite linear;
+  --animate-pulse-dot: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-slide-up: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in: fadeIn 0.5s ease-out forwards;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ─── Keyframes (outside @theme in v4) ─── */
+@keyframes shimmer {
+  0%   { background-position: -1000px 0; }
+  100% { background-position:  1000px 0; }
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(0.8); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes skeleton-shimmer {
+  0%   { background-position: -1000px 0; }
+  100% { background-position:  1000px 0; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── Base ─── */
+html {
+  scroll-behavior: auto;
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text-inverted);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Lenis ─── */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ─── Custom cursor (desktop only) ─── */
+@media (hover: hover) and (pointer: fine) {
+  *, *::before, *::after { cursor: none !important; }
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--color-navy-800); }
+::-webkit-scrollbar-thumb { background: var(--color-navy-600); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-action); }
+
+/* ─── Selection ─── */
+::selection {
+  background-color: rgba(37, 99, 235, 0.28);
+  color: var(--color-text-inverted);
+}
+
+/* ─── Skeleton shimmer utility ─── */
+.skeleton {
+  background: linear-gradient(90deg, #1E293B 0px, #2D3F5A 40px, #1E293B 80px);
+  background-size: 1000px 100%;
+  animation: skeleton-shimmer 2s infinite linear;
+}
+.skeleton-light {
+  background: linear-gradient(90deg, #E2E8F0 0px, #F1F5F9 40px, #E2E8F0 80px);
+  background-size: 1000px 100%;
+  animation: skeleton-shimmer 2s infinite linear;
+}
+
+/* ─── Utilities ─── */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* ─── Focus ring ─── */
+:focus-visible {
+  outline: 2px solid var(--color-action);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Gradient backgrounds (used as bg-gradient-* in JSX) ─── */
+.bg-gradient-action {
+  background-image: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+}
+.bg-gradient-hero {
+  background-image: linear-gradient(180deg, rgba(15,23,42,0) 0%, rgba(15,23,42,0.5) 50%, rgba(15,23,42,0.95) 100%);
+}
+.bg-gradient-card-reveal {
+  background-image: linear-gradient(180deg, rgba(255,255,255,0) 40%, rgba(15,23,42,0.96) 100%);
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
